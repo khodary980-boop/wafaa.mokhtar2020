@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صدقة جارية — وفاء مختار</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1411;
+      --card: #12211c;
+      --card-2: #182b24;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --accent: #1f7a5c;
+      --text: #f3f6f4;
+      --muted: #b4c2bc;
+      --border: rgba(212, 175, 55, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top, #173027 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.8;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, var(--card) 0%, #0f1b17 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 26px 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .avatar-wrap {
+      width: 148px;
+      height: 148px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--gold), #6d5312);
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      background: var(--card-2);
+      display: block;
+    }
+
+    h1 { font-size: 28px; font-weight: 800; color: #fff; }
+    .dates { color: var(--gold); font-weight: 700; margin-top: 4px; }
+    .dua-hero {
+      font-family: 'Amiri', serif;
+      font-size: 21px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .tab-btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      color: #111;
+      border-color: var(--gold);
+    }
+
+    .section-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    select, input, textarea {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    audio { width: 100%; margin-top: 10px; border-radius: 10px; }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-green { background: #1fa866; color: #fff; }
+    .btn-dark { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+
+    .tasbeeh-box { text-align: center; }
+    .tasbeeh-count {
+      font-size: 52px;
+      font-weight: 800;
+      color: var(--gold);
+      margin: 10px 0;
+    }
+
+    .dua-item {
+      background: var(--card-2);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .dua-text {
+      font-family: 'Amiri', serif;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .guest-item {
+      background: var(--card-2);
+      border-right: 3px solid var(--gold);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+
+    .qr-box {
+      text-align: center;
+      background: #fff;
+      color: #111;
+      border-radius: 16px;
+      padding: 18px;
+      max-width: 340px;
+      margin: 0 auto 14px;
+    }
+
+    .qr-box img { width: 210px; height: 210px; margin: 10px auto; display: block; }
+
+    .footer-request {
+      text-align: center;
+      padding: 18px;
+    }
+
+    .footer-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: #111;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 999;
+    }
+
+    .toast.show { opacity: 1; }
+
+    .hidden { display: none; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .card:not(.print-card), .tabs, .btn, .footer-request { display: none !important; }
+      .print-card { box-shadow: none; border: none; }
+    }
+
+    @media (max-width: 600px) {
+      .tabs, .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- بطاقة المتوفاة -->
+    <section class="card hero">
+      <div class="badge">صدقة جارية</div>
+      <div class="avatar-wrap">
+        <img src="IMG-20261223-WA0004.jpg" alt="وفاء مختار" onerror="this.style.display='none'" />
+      </div>
+      <h1>وفاء مختار</h1>
+      <div class="dates">المغفور لها بإذن الله • سنة الوفاة: 2020</div>
+      <p class="dua-hero">اللهم اغفر لها وارحمها، وعافها واعف عنها، واجعل قبرها روضة من رياض الجنة</p>
+    </section>
+
+    <!-- التنقل بين الأقسام -->
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="showTab('quran', this)">القرآن الكريم</button>
+      <button class="tab-btn" onclick="showTab('tasbeeh', this)">السبحة</button>
+      <button class="tab-btn" onclick="showTab('duas', this)">الأدعية</button>
+      <button class="tab-btn" onclick="showTab('qr', this)">الباركود</button>
+    </nav>
+
+    <!-- القرآن الكريم بالصوت -->
+    <section id="tab-quran" class="card">
+      <div class="section-title">
+        <span>القرآن الكريم كامل (114 سورة)</span>
+      </div>
+      <div class="grid-2">
+        <select id="reciterSelect" onchange="updateAudio()">
+          <option value="yasser">ياسر الدوسري</option>
+          <option value="minshawi">محمد صديق المنشاوي</option>
+          <option value="abdulbasit">عبد الباسط عبد الصمد</option>
+        </select>
+        <input id="surahSearch" type="text" placeholder="ابحث عن اسم السورة..." oninput="filterSurahs()" />
+      </div>
+      <select id="surahSelect" onchange="updateAudio()"></select>
+      <audio id="quranPlayer" controls preload="none"></audio>
+      <div class="grid-2" style="margin-top:10px;">
+        <button class="btn btn-dark" onclick="prevSurah()">السورة السابقة</button>
+        <button class="btn btn-dark" onclick="nextSurah()">السورة التالية</button>
+      </div>
+    </section>
+
+    <!-- السبحة الإلكترونية -->
+    <section id="tab-tasbeeh" class="card hidden">
+      <div class="section-title"><span>السبحة الإلكترونية</span></div>
+      <div class="tasbeeh-box">
+        <select id="dhikrSelect" onchange="resetCount()">
+          <option>سبحان الله وبحمده</option>
+          <option>سبحان الله العظيم</option>
+          <option>أستغفر الله العظيم وأتوب إليه</option>
+          <option>لا إله إلا الله وحده لا شريك له</option>
+          <option>اللهم صل وسلم على نبينا محمد</option>
+        </select>
+        <div id="tasbeehCount" class="tasbeeh-count">0</div>
+        <div class="grid-2">
+          <button class="btn btn-gold" onclick="incCount()">تسبيح</button>
+          <button class="btn btn-dark" onclick="resetCount()">تصفير</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- الأدعية المكتوبة -->
+    <section id="tab-duas" class="card hidden">
+      <div class="section-title"><span>أدعية للمتوفاة</span></div>
+      <div id="duasList"></div>
+    </section>
+
+    <!-- كارت QR ونسخ الرابط -->
+    <section id="tab-qr" class="card print-card hidden">
+      <div class="section-title"><span>المشاركة والـ QR</span></div>
+      <div class="qr-box">
+        <div style="font-weight:800;font-size:15px;">صدقة جارية على روح</div>
+        <div style="font-size:20px;font-weight:800;margin-top:4px;">وفاء مختار</div>
+        <div style="font-size:13px;color:#444;">سنة الوفاة 2020</div>
+        <img id="qrImg" alt="QR Code" />
+        <div style="font-size:12px;color:#444;">امسح الكود لقراءة القرآن والدعاء</div>
+      </div>
+      <div class="grid-2">
+        <button class="btn btn-gold" onclick="copySiteLink()">نسخ الرابط</button>
+        <button class="btn btn-dark" onclick="window.print()">طباعة / PDF</button>
+      </div>
+    </section>
+
+    <!-- دفتر العزاء -->
+    <section class="card">
+      <div class="section-title"><span>دفتر العزاء</span></div>
+      <div class="grid-2" style="grid-template-columns:1fr;">
+        <input id="guestName" type="text" placeholder="اسمك الكريم (أو فاعل خير)" />
+        <textarea id="guestDua" rows="3" placeholder="اكتب دعاءك أو كلمة طيبة لروح وفاء مختار..."></textarea>
+        <button class="btn btn-gold" onclick="addGuestDua()">إرسال الدعاء</button>
+      </div>
+      <div id="guestList"></div>
+    </section>
+
+    <!-- طلب صفحة -->
+    <footer class="card footer-request">
+      <p class="footer-note">اللي محتاج زي كدا يتواصل معايا</p>
+      <a class="btn btn-green" target="_blank" rel="noopener"
+         href="https://api.whatsapp.com/send?phone=+201155852870&text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%B5%D8%AF%D9%82%D8%A9%20%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9">
+        <span>اطلب صفحة</span>
+      </a>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast">تم النسخ</div>
+
+  <script>
+    // ضع رابط موقعك النهائي هنا بعد الرفع (أو اتركه فارغاً ليستخدم رابط الصفحة الحالي)
+    const SITE_URL = "";
+
+    const RECITERS = {
+      yasser: "https://server11.mp3quran.net/yasser/",
+      minshawi: "https://server10.mp3quran.net/minsh/",
+      abdulbasit: "https://server7.mp3quran.net/basit/"
+    };
+
+    const SURAHS = [
+      "الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس",
+      "هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه",
+      "الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم",
+      "لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر",
+      "فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق",
+      "الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة",
+      "الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج",
+      "نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس",
+      "التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد",
+      "الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات",
+      "القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر",
+      "المسد","الإخلاص","الفلق","الناس"
+    ];
+
+    const DUAS = [
+      "اللهم اغفر لوفاء مختار وارحمها، وعافها واعف عنها، وأكرم نزلها، ووسع مدخلها، واغسلها بالماء والثلج والبرد.",
+      "اللهم نقِّها من الذنوب والخطايا كما يُنقى الثوب الأبيض من الدنس، وأبدلها داراً خيراً من دارها وأهلاً خيراً من أهلها.",
+      "اللهم اجعل قبرها روضة من رياض الجنة ولا تجعله حفرة من حفر النار، وآنس وحشتها وارحم غربتها.",
+      "اللهم اجمعنا بها في جنات النعيم، واربط على قلب أهلها ومحبيها بالصبر والسلوان."
+    ];
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function showTab(name, btn) {
+      ["quran","tasbeeh","duas","qr"].forEach(id => {
+        document.getElementById("tab-" + id).classList.toggle("hidden", id !== name);
+      });
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    const surahSelect = document.getElementById("surahSelect");
+    function renderSurahOptions(list = SURAHS) {
+      surahSelect.innerHTML = "";
+      list.forEach((name) => {
+        const realIndex = SURAHS.indexOf(name) + 1;
+        const opt = document.createElement("option");
+        opt.value = String(realIndex).padStart(3, "0");
+        opt.textContent = `${realIndex}. ${name}`;
+        surahSelect.appendChild(opt);
+      });
+      updateAudio();
+    }
+
+    function filterSurahs() {
+      const q = document.getElementById("surahSearch").value.trim();
+      if (!q) return renderSurahOptions(SURAHS);
+      const filtered = SURAHS.filter(s => s.includes(q));
+      renderSurahOptions(filtered.length ? filtered : SURAHS);
+    }
+
+    function updateAudio() {
+      const r = document.getElementById("reciterSelect").value;
+      const s = surahSelect.value || "001";
+      const player = document.getElementById("quranPlayer");
+      player.src = `${RECITERS[r]}${s}.mp3`;
+    }
+
+    function prevSurah() {
+      if (surahSelect.selectedIndex > 0) {
+        surahSelect.selectedIndex--;
+        updateAudio();
+        document.getElementById("quranPlayer").play().catch(()=>{});
+      }
+    }
+
+    function nextSurah() {
+      if (surahSelect.selectedIndex < surahSelect.options.length - 1) {
+        surahSelect.selectedIndex++;
+        updateAudio();
+        document.getElementById("quranPlayer").play().catch(()=>{});
+      }
+    }
+
+    document.getElementById("quranPlayer").addEventListener("ended", nextSurah);
+
+    let count = 0;
+    function incCount() {
+      count++;
+      document.getElementById("tasbeehCount
