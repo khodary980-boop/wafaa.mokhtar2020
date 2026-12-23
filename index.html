@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صدقة جارية — وفاء مختار</title>
+  <style>
+    :root {
+      --bg: #f3f6f4;
+      --surface: #ffffff;
+      --green: #0f4c3a;
+      --green-dark: #093327;
+      --gold: #c69f42;
+      --gold-soft: #f7f1e3;
+      --text: #1b2622;
+      --muted: #5d6d66;
+      --border: #e2d8be;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.9;
+      padding: 14px;
+    }
+
+    .container {
+      max-width: 740px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero {
+      background: linear-gradient(180deg, var(--green) 0%, var(--green-dark) 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 26px 18px 22px;
+      text-align: center;
+      box-shadow: 0 12px 26px rgba(9, 51, 39, 0.22);
+    }
+
+    .avatar-wrap {
+      width: 132px;
+      height: 132px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #ebd082, var(--gold));
+      position: relative;
+      overflow: hidden;
+    }
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      background: #183d31;
+    }
+    .avatar-fallback {
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      background: #183d31;
+      color: #ebd082;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+
+    .hero-sub { font-size: 14px; color: #dce8e2; }
+    .hero h1 { font-size: 28px; font-weight: 800; margin: 4px 0; }
+    .hero-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      color: #f3dfb0;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .hero-dua {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 17px;
+      color: #fff;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(15, 76, 58, 0.06);
+    }
+
+    .section-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--green);
+      margin-bottom: 6px;
+    }
+    .section-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    /* السبحة */
+    .tasbeeh-box {
+      background: linear-gradient(180deg, var(--green) 0%, var(--green-dark) 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 18px 14px;
+      box-shadow: 0 12px 26px rgba(9, 51, 39, 0.2);
+    }
+    .dhikr-scroller {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 2px 2px 10px;
+    }
+    .dhikr-scroller::-webkit-scrollbar { display: none; }
+    .dhikr-chip {
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+      background: rgba(255, 255, 255, 0.14);
+      color: #f4f8f6;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .dhikr-chip.active {
+      background: var(--gold);
+      color: #16231d;
+      border-color: var(--gold);
+    }
+    .current-dhikr {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 700;
+      margin: 10px 0 4px;
+    }
+    .tasbeeh-count {
+      text-align: center;
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .btn-gold {
+      width: 100%;
+      background: linear-gradient(180deg, #dfb962, #c49b3d);
+      color: #15251e;
+      margin-bottom: 10px;
+    }
+    .btn-reset {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      color: #eef5f1;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .btn-green { background: #1fa866; color: #fff; }
+    .btn-light {
+      background: var(--gold-soft);
+      color: var(--green);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      font-size: 13px;
+    }
+
+    /* الأدعية */
+    .dua-card {
+      background: #fcfbf7;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .dua-text {
+      font-size: 20px;
+      color: #18231f;
+      margin-bottom: 12px;
+    }
+    .dua-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .dua-tag {
+      background: var(--gold-soft);
+      color: #8a661a;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* ركن المصحف المنفصل */
+    .mushaf-controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .control-box {
+      background: #fcfbf7;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .control-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--green);
+      margin-bottom: 6px;
+    }
+    select {
+      width: 100%;
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid #d5ccb4;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .audio-box {
+      background: #fcfbf7;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .audio-top {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .audio-top .btn-gold {
+      width: auto;
+      min-width: 120px;
+      margin-bottom: 0;
+      flex-shrink: 0;
+    }
+    audio { width: 100%; }
+
+    .reader-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--gold-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .toolbar-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tool-btn {
+      background: #fff;
+      color: var(--green);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tool-btn.primary {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    .mushaf-stage {
+      background: #fcfbf7;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      max-height: 520px;
+      overflow-y: auto;
+    }
+    .mushaf-stage.fullscreen-mode {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      max-height: 100vh;
+      border-radius: 0;
+      padding: 20px 16px 36px;
+      background: #faf7ef;
+    }
+    .fullscreen-bar {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      position: sticky;
+      top: 0;
+      background: #faf7ef;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      z-index: 2;
+    }
+    .mushaf-stage.fullscreen-mode .fullscreen-bar {
+      display: flex;
+    }
+
+    .mushaf-header {
+      text-align: center;
+      background: var(--gold-soft);
+      border: 1px solid var(--border);
+      color: var(--green);
+      font-weight: 800;
+      font-size: 19px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    .mushaf-text {
+      font-size: 24px;
+      line-height: 2.35;
+      text-align: justify;
+      color: #16221d;
+    }
+    .ayah-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 6px;
+      margin: 0 4px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      color: #876316;
+      font-size: 13px;
+      font-weight: 800;
+      vertical-align: middle;
+    }
+    .status-note { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+    /* المشاركة والـ QR */
+    .qr-box {
+      text-align: center;
+      background: #fcfbf7;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      max-width: 320px;
+      margin: 0 auto 12px;
+    }
+    .qr-box img { width: 200px; height: 200px; margin: 10px auto; display: block; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .footer-request { text-align: center; }
+    .footer-note { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--green);
+      color: #fff;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 10000;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 560px) {
+      .audio-top, .grid-2 { grid-template-columns: 1fr; flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- بطاقة المتوفاة -->
+    <section class="hero">
+      <div class="avatar-wrap">
+        <img src="./IMG-20261223-WA0004.jpg" alt="وفاء مختار"
+             onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='flex';" />
+        <div id="avatarFallback" class="avatar-fallback">وفاء</div>
+      </div>
+      <div class="hero-sub">المغفور لها بإذن الله تعالى</div>
+      <h1>وفاء مختار</h1>
+      <div class="hero-pill">سنة الوفاة: 2020 • نسألكم الدعاء</div>
+      <div class="hero-dua">اللَّهُمَّ اغْفِرْ لَهَا وَارْحَمْهَا، وَعَافِهَا وَاعْفُ عَنْهَا، وَأَكْرِمْ نُزُلَهَا، وَوَسِّعْ مُدْخَلَهَا</div>
+    </section>
+
+    <!-- السبحة الإلكترونية -->
+    <section class="tasbeeh-box">
+      <div id="dhikrScroller" class="dhikr-scroller" aria-label="اسحب لاختيار الذكر"></div>
+      <div id="currentDhikr" class="current-dhikr">سبحان الله وبحمده</div>
+      <div id="tasbeehCount" class="tasbeeh-count">0</div>
+      <button class="btn btn-gold" onclick="tapTasbeeh()">اضغط للتسبيح</button>
+      <button class="btn btn-reset" onclick="resetTasbeeh()">تصفير العداد</button>
+    </section>
+
+    <!-- الأدعية المكتوبة -->
+    <section class="card">
+      <div class="section-title">أدعية للمتوفاة</div>
+      <div id="duasContainer"></div>
+    </section>
+
+    <!-- ركن المصحف كاملاً (مربعات منفصلة) -->
+    <section id="quran-corner" class="card">
+      <div class="section-title">المصحف كاملاً</div>
+      <div class="section-sub">مصحف بالرسم العثماني والتشكيل مع أرقام الآيات، وتلاوة صوتية مختارة.</div>
+
+      <div class="mushaf-controls-stack">
+        <div class="control-box">
+          <label class="control-label" for="surahSelect">اختيار السورة</label>
+          <select id="surahSelect" onchange="loadSurah(this.value)"></select>
+        </div>
+
+        <div class="control-box">
+          <label class="control-label" for="juzSelect">اختيار الجزء</label>
+          <select id="juzSelect" onchange="loadJuz(this.value)"></select>
+        </div>
+      </div>
+
+      <div class="audio-box">
+        <label class="control-label" for="reciterSelect">اختيار الشيخ للاستماع</label>
+        <div class="audio-top">
+          <button class="btn btn-gold" onclick="playAudio()">▶ استماع</button>
+          <select id="reciterSelect" onchange="updateAudioSrc(false)">
+            <option value="yasser">ياسر الدوسري</option>
+            <option value="minshawi">المنشاوي</option>
+            <option value="abdulbasit">عبد الباسط عبد الصمد</option>
+          </select>
+        </div>
+        <audio id="quranAudio" controls preload="none"></audio>
+        <div id="quranStatus" class="status-note">جاري تحميل السورة...</div>
+      </div>
+
+      <div class="reader-toolbar">
+        <div class="toolbar-group">
+          <button class="tool-btn" type="button" onclick="changeFontSize(2)">+ تكبير الخط</button>
+          <button class="tool-btn" type="button" onclick="changeFontSize(-2)">- تصغير الخط</button>
+        </div>
+        <button class="tool-btn primary" type="button" onclick="toggleFullscreenReader()">⛶ ملء الشاشة</button>
+      </div>
+
+      <div id="mushafStage" class="mushaf-stage">
+        <div class="fullscreen-bar">
+          <div class="toolbar-group">
+            <button class="tool-btn" type="button" onclick="changeFontSize(2)">+ تكبير</button>
+            <button class="tool-btn" type="button" onclick="changeFontSize(-2)">- تصغير</button>
+          </div>
+          <button class="tool-btn primary" type="button" onclick="toggleFullscreenReader()">✕ إغلاق ملء الشاشة</button>
+        </div>
+        <div id="mushafHeader" class="mushaf-header">سورة الفاتحة</div>
+        <div id="mushafText" class="mushaf-text"></div>
+      </div>
+    </section>
+
+    <!-- المشاركة والـ QR -->
+    <section class="card">
+      <div class="section-title">المشاركة والـ QR</div>
+      <div class="qr-box">
+        <div style="font-weight:800;font-size:14px;">صدقة جارية على روح</div>
+        <div style="font-weight:800;font-size:19px;color:var(--green);">وفاء مختار</div>
+        <div style="font-size:12px;color:var(--muted);">سنة الوفاة 2020</div>
+        <img id="qrImg" alt="QR Code" />
+        <div style="font-size:12px;color:var(--muted);">امسح الكود لقراءة القرآن والدعاء</div>
+      </div>
+      <div class="grid-2">
+        <button class="btn btn-gold" style="margin-bottom:0;" onclick="copyLink()">نسخ الرابط</button>
+        <button class="btn btn-light" onclick="sharePage()">مشاركة</button>
+      </div>
+    </section>
+
+    <!-- طلب صفحة -->
+    <footer class="card footer-request">
+      <p class="footer-note">اللي محتاج زي كدا يتواصل معايا</p>
+      <a class="btn btn-green" target="_blank" rel="noopener"
+         href="
